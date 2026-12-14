@@ -79,6 +79,7 @@
   .numcard .line b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;font-size:11.5px;text-align:end}
   .numcard.pending{background:repeating-linear-gradient(135deg,#111318,#111318 9px,#13161c 9px,#13161c 18px)}
   .numcard .hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .numcard .wk{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:10.2px;color:var(--dim-2);line-height:1.5}
 
   @media (max-width:760px){
     .shell{grid-template-columns:1fr}
@@ -104,7 +105,7 @@
 <body>
 <script id="dash-data" type="application/json">
 {
-  "updated": "١٤ ديسمبر ٢٠٢٦، ١:٥٥ م",
+  "updated": "١٤ ديسمبر ٢٠٢٦، ٣:٢٦ م",
   "headline": {"running": 8, "waiting": 6, "done_today": 1, "open": 14},
   "days": [
     {"d":"٨ ديسمبر","done":5,"updates":16},
@@ -116,12 +117,15 @@
     {"d":"١٤ ديسمبر","done":1,"updates":10}
   ],
   "numbers": [
-    {"phone":"+20 ··· 9711","label":"الرقم ده","workspace":"سلاك رئيسي","state":"live",
-     "running":8,"waiting":6,"last":"فيديو فلفل اتسلم + لوحة الأرقام"},
-    {"phone":"+20 ··· 0301","label":"المصري","workspace":"«المصري 301»","state":"collecting",
-     "running":null,"waiting":null,"last":"حالته بتتجمع"},
-    {"phone":"+968 ··· 0311","label":"العماني","workspace":"لسه مش معروف","state":"collecting",
-     "running":null,"waiting":null,"last":"حالته بتتجمع"}
+    {"phone":"+20 ··· 9711","label":"الرقم ده","workspace":"سلاك رئيسي","state":"live","tag":"متوصل",
+     "running":8,"waiting":6,"last":"فيديو فلفل اتسلم + لوحة الأرقام",
+     "work":"الاستديو · النووي ١ · فلفل ومشمش · المنتج الرقمي"},
+    {"phone":"+20 ··· 0301","label":"المصري","workspace":"«المصري 301»","state":"live","tag":"متوصل",
+     "running":2,"waiting":4,"last":"زر النسخ الاحتياطي في عطاء اتصلح واتنشر واتجرب",
+     "work":"عطاء · الديلي اكتيفيتي · فيديو الحروف · السيرة · أمهات المؤمنين · نوشن"},
+    {"phone":"+968 ··· 0311","label":"العماني","workspace":"مش متشارك","state":"live","tag":"ورك سبيس مش متشارك","tagcls":"unk",
+     "running":1,"waiting":3,"last":"١٧ صورة معدّلة + بوست لينكدإن (١٣ ديسمبر)",
+     "work":"نور القرآن · نجوم الصغار · Vidly · هذا وطني · سيشن أوراكل · شكوى Flow · هيرميس"}
   ],
   "lanes": [
     {"name":"فيديو فلفل ومشمش","meta":"ريل ١٤ ديسمبر · ٢١ ثانية","state":"ok","tag":"اتسلم"},
@@ -135,7 +139,7 @@
     {"name":"الرجب — فيديو الإنفوجرافيك","meta":"مستريح لحد ما تطلبه","state":"ok","tag":"مستريح"},
     {"name":"لوحة الأرقام","meta":"بتبني دلوقتي","state":"ok","tag":"شغالين"}
   ],
-  "collected": "عمود المصري والعماني بيتجمع دلوقتي من عندهم — مش بنخترع حاجة."
+  "collected": "أرقام المصري والعماني من ردّهم النهاردة. أرقام فوق بتاعتنا كلها من التودوز."
 }
 </script>
 
@@ -220,9 +224,10 @@ svg.innerHTML=s;
 
 document.getElementById('numcards').innerHTML = D.numbers.map(x=>{
   const pend = x.state==='collecting';
+  const tcls = x.tagcls || (pend ? 'unk' : 'ok');
   return `<div class="w numcard ${pend?'pending':''}">
     <div class="hd"><div class="phone">${x.phone}</div>
-      <span class="tag ${pend?'unk':'ok'}">${pend?'بيتجمع':'متوصل'}</span></div>
+      <span class="tag ${tcls}">${x.tag || (pend?'بيتجمع':'متوصل')}</span></div>
     <div class="nm">${x.label}</div>
     <div class="line"><span>الورك سبيس</span><b>${x.workspace}</b></div>
     ${pend
@@ -230,6 +235,7 @@ document.getElementById('numcards').innerHTML = D.numbers.map(x=>{
       : `<div class="line"><span>شغالين</span><b>${ar(x.running)}</b></div>
          <div class="line"><span>مستنيينك</span><b>${ar(x.waiting)}</b></div>
          <div class="line"><span>آخر حاجة</span><b style="font-weight:500">${x.last}</b></div>`}
+    ${x.work ? `<div class="wk">${x.work}</div>` : ''}
   </div>`;
 }).join('');
 
